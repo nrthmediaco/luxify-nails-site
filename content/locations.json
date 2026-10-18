@@ -1,0 +1,74 @@
+[
+  {
+    "slug": "etobicoke",
+    "name": "Luxify Nails Etobicoke",
+    "short": "Etobicoke",
+    "number": "01",
+    "street": "460 Renforth Dr, Unit 1",
+    "city": "Etobicoke",
+    "region": "ON",
+    "postal": "",
+    "phone": "416-626-8585",
+    "map_query": "Luxify Nails, 460 Renforth Dr, Etobicoke, ON",
+    "hours": [
+      ["Monday", "09:30", "20:00"],
+      ["Tuesday", "09:30", "20:00"],
+      ["Wednesday", "09:30", "20:00"],
+      ["Thursday", "09:30", "20:00"],
+      ["Friday", "09:30", "20:00"],
+      ["Saturday", "09:30", "18:00"],
+      ["Sunday", "10:00", "17:00"]
+    ],
+    "intro": "Our first salon, on Renforth Drive since 2024. Unhurried appointments, a steady team of artists, and the kind of finish that lasts the full three weeks.",
+    "parking": [
+      "Free parking in the plaza, steps from our door.",
+      "Accessible from Renforth Dr; allow a few extra minutes at weekend peak times."
+    ],
+    "landmarks": "Close to Highway 427 and Pearson, a short drive from Eringate, Centennial Park and The Westway.",
+    "team": ["Tracy", "Lucy", "Helen", "Kim", "Kylie", "Tia"],
+    "only_here": "BIAB builder gel and the Luxify Essentials are offered at Etobicoke.",
+    "faqs": [
+      ["Do I need an appointment?", "We recommend booking online so your artist and chair are held for you. Walk-ins are welcome when the book allows; call 416-626-8585 to check."],
+      ["Is there parking?", "Yes. There is free parking in the plaza, right outside the salon."],
+      ["How far ahead can I book?", "Online booking opens up to 60 days ahead."],
+      ["Can I book for friends at the same time?", "Yes. Our online booking takes up to four guests in one booking. For larger parties, see Group & Corporate Bookings."],
+      ["Which services are only at Etobicoke?", "BIAB builder gel and the Luxify Essentials. Everything else is offered at both salons."]
+    ]
+  },
+  {
+    "slug": "north-york",
+    "name": "Luxify Nails North York",
+    "short": "North York",
+    "number": "02",
+    "street": "4823 Leslie St",
+    "city": "North York",
+    "region": "ON",
+    "postal": "",
+    "phone": "416-493-2331",
+    "map_query": "Luxify Nails, 4823 Leslie St, North York, ON",
+    "hours": [
+      ["Monday", "10:00", "20:00"],
+      ["Tuesday", "10:00", "20:00"],
+      ["Wednesday", "10:00", "20:00"],
+      ["Thursday", "10:00", "20:00"],
+      ["Friday", "10:00", "20:00"],
+      ["Saturday", "10:00", "18:00"],
+      ["Sunday", "10:00", "17:00"]
+    ],
+    "intro": "Our boutique at Leslie and Sheppard, minutes from Bayview Village. Twelve manicure stations, eight pedicure chairs, a private room for lashes and waxing, filtered air and quiet sound.",
+    "parking": [
+      "Free parking on site at 4823 Leslie St.",
+      "Near Leslie Station on Line 4 and the Bayview Village corridor."
+    ],
+    "landmarks": "At Leslie and Sheppard, a few minutes from Bayview Village, Concord Park Place and Highway 401.",
+    "team": ["Ahrie", "Cara", "Kevin", "Chloe", "Kai", "Tia"],
+    "only_here": "On-chair reflexology and kids' gel services are offered at North York.",
+    "faqs": [
+      ["Do I need an appointment?", "We recommend booking online so your artist and chair are held for you. Walk-ins are welcome when the book allows; call 416-493-2331 to check."],
+      ["Is there parking?", "Yes. There is free parking on site."],
+      ["How far ahead can I book?", "Online booking opens up to 60 days ahead."],
+      ["Do you have a private room?", "Yes. Lash and waxing services take place in our private treatment room."],
+      ["Can I book for friends at the same time?", "Yes. Our online booking takes up to four guests in one booking. For larger parties, see Group & Corporate Bookings."]
+    ]
+  }
+]

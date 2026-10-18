@@ -1,0 +1,127 @@
+{
+  "_read_me": "Prices in dollars, before tax. null = not offered at that salon. Taken from the LuxifyOS menu on Oct 17, 2026.",
+  "featured": ["Shellac Manicure", "Deluxe Shellac Pedicure", "Gel-X Extensions", "Bio Gel Overlay", "Classic Lash Full Set"],
+  "categories": [
+    {
+      "name": "Manicures",
+      "id": "manicures",
+      "items": [
+        ["Regular Manicure", "Shape, cuticle care, hand massage and polish.", 30, 35],
+        ["Shellac Manicure", "Our signature: a gel finish that stays glossy for weeks.", 40, 45],
+        ["Deluxe Manicure", "An extended ritual with exfoliation and a longer massage.", 50, 55],
+        ["Deluxe Shellac Manicure", "The deluxe ritual, finished in gel.", 60, 65]
+      ]
+    },
+    {
+      "name": "Pedicures",
+      "id": "pedicures",
+      "items": [
+        ["Regular Pedicure", "Soak, shape, callus care, massage and polish.", 40, 45],
+        ["Shellac Pedicure", "Finished in gel for a long-wear shine.", 50, 55],
+        ["Deluxe Pedicure", "Exfoliation, mask and an extended massage.", 60, 65],
+        ["Deluxe Shellac Pedicure", "The deluxe ritual, finished in gel.", 70, 75],
+        ["Collagen Pedicure", "Our most restorative treatment for tired feet.", 70, 80],
+        ["Collagen Shellac Pedicure", "The collagen ritual, finished in gel.", 80, 90]
+      ]
+    },
+    {
+      "name": "Together",
+      "id": "combos",
+      "items": [
+        ["Manicure + Pedicure", "Regular manicure and pedicure.", 60, 70],
+        ["Shellac Manicure + Pedicure", "Gel on hands, polish on toes.", 70, 80],
+        ["Shellac Manicure + Shellac Pedicure", "Gel finish, hands and feet.", 80, 90]
+      ]
+    },
+    {
+      "name": "Enhancements",
+      "id": "enhancements",
+      "note": "At North York, enhancement prices do not include a manicure (add one for $10).",
+      "items": [
+        ["Gel-X Extensions", "Soft gel tips for natural-looking length.", 75, 75],
+        ["Bio Gel New Set", "Strong, flexible and gentle on the natural nail.", 65, 70],
+        ["Bio Gel Overlay", "Strength over your own nails, no added length.", 55, 60],
+        ["Bio Gel Refill", "", 55, 60],
+        ["BIAB Builder Gel", "Builder-in-a-bottle strength and structure.", 60, null],
+        ["Acrylic New Set", "", 55, 60],
+        ["Acrylic Refill", "", 45, 50],
+        ["Colour Powder Set", "", 65, 70],
+        ["UV Gel New Set", "", 60, 65],
+        ["UV Gel Refill", "", 50, 55]
+      ]
+    },
+    {
+      "name": "Finishing Touches",
+      "id": "art",
+      "items": [
+        ["Chrome", "", 15, 15],
+        ["Cat Eye", "", 15, 15],
+        ["Ombré", "", 15, 15],
+        ["French, natural nails", "", 10, 10],
+        ["French, extensions", "", 15, 15],
+        ["Complex French", "", 20, null],
+        ["Nail art", "From, depending on detail.", 5, 5],
+        ["Paraffin", "Warm wax treatment for hands or feet.", 15, 15]
+      ]
+    },
+    {
+      "name": "Lashes & Brows",
+      "id": "lashes",
+      "items": [
+        ["Classic Lash Full Set", "", 100, 100],
+        ["Classic Lash Refill", "", 80, 80],
+        ["Hybrid Lash Full Set", "", 120, 120],
+        ["Hybrid Lash Refill", "", 110, 110],
+        ["Volume Lash Full Set", "", 130, 130],
+        ["Volume Lash Refill", "", 110, 110],
+        ["Mega Volume Full Set", "", 150, 150],
+        ["Mega Volume Refill", "", 120, 120],
+        ["Lash Lift & Tint", "", 75, 75],
+        ["Lash Lift", "", 40, 40],
+        ["Lash Tint", "", 30, 30],
+        ["Lash Extension Removal", "", 30, 30],
+        ["Brow Shape + Tint", "", 30, 30]
+      ]
+    },
+    {
+      "name": "Waxing",
+      "id": "waxing",
+      "items": [
+        ["Eyebrow", "", 12, 15],
+        ["Eyebrow + Upper Lip", "", 20, 25],
+        ["Upper Lip or Chin", "", 10, 10],
+        ["Full Face", "", 45, 45],
+        ["Underarm", "", 15, 15],
+        ["Half Arm", "", 25, 25],
+        ["Full Arm", "", 35, 35],
+        ["Lower Legs", "", 25, 30],
+        ["Upper Legs", "", 30, 35],
+        ["Full Legs", "", 50, 50],
+        ["Bikini", "", 25, 25],
+        ["Brazilian", "", 45, 50],
+        ["Full Body", "", 220, 220]
+      ]
+    },
+    {
+      "name": "Wellness",
+      "id": "wellness",
+      "items": [
+        ["Reflexology, 10 minutes", "On-chair, add to any service.", null, 20],
+        ["Reflexology, 20 minutes", "", null, 35],
+        ["Reflexology, 30 minutes", "", null, 45],
+        ["The Luxify Essentials", "", 75, null]
+      ]
+    },
+    {
+      "name": "Little Ones (6 & under)",
+      "id": "kids",
+      "items": [
+        ["Kids Manicure", "", 20, 30],
+        ["Kids Pedicure", "", 25, 40],
+        ["Kids Manicure + Pedicure", "", 45, 60],
+        ["Kids Shellac Manicure", "", 25, 35],
+        ["Kids Shellac Pedicure", "", 35, 40]
+      ]
+    }
+  ]
+}

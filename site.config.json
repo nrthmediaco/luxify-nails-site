@@ -1,0 +1,22 @@
+{
+  "_read_me": "THE ONE FILE TO EDIT. Change a booking link below, save, and the site rebuilds itself on GitHub within about a minute.",
+
+  "booking": {
+    "etobicoke": "https://example.com/book/luxify-etobicoke",
+    "north-york": "https://example.com/book/luxify-north-york"
+  },
+
+  "google_reviews": {
+    "etobicoke": "https://example.com/reviews/luxify-etobicoke",
+    "north-york": "https://example.com/reviews/luxify-north-york"
+  },
+
+  "gift_cards_url": "https://example.com/gift-cards",
+  "email": "hello@luxifynails.ca",
+  "careers_email": "careers@luxifynails.ca",
+  "instagram": "https://www.instagram.com/luxifynails",
+
+  "site_url": "https://luxifynails.ca",
+  "hero_video": "",
+  "google_analytics_id": ""
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" width="1400" height="1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c1712"/><stop offset=".62" stop-color="#3a2c1f"/><stop offset=".63" stop-color="#b39461"/><stop offset=".635" stop-color="#2a2018"/><stop offset="1" stop-color="#0d0b09"/></linearGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="23"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .88  0 0 0 .55 0"/></filter>
+</defs>
+<rect width="100%" height="100%" fill="url(#bg)"/>
+<rect x="138" y="0" width="49" height="1000" fill="#d4b483" opacity="0.15" filter="url(#blur)"/><rect x="283" y="0" width="49" height="1000" fill="#d4b483" opacity="0.06" filter="url(#blur)"/><rect x="523" y="0" width="49" height="1000" fill="#d4b483" opacity="0.13" filter="url(#blur)"/><rect x="710" y="0" width="49" height="1000" fill="#d4b483" opacity="0.08" filter="url(#blur)"/><rect x="902" y="0" width="49" height="1000" fill="#d4b483" opacity="0.12" filter="url(#blur)"/><rect x="1097" y="0" width="49" height="1000" fill="#d4b483" opacity="0.07" filter="url(#blur)"/><rect x="1284" y="0" width="49" height="1000" fill="#d4b483" opacity="0.09" filter="url(#blur)"/>
+<ellipse cx="700" cy="300" rx="490" ry="120" fill="#e2c491" opacity=".12" filter="url(#blur)"/>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".18"/>
+</svg>

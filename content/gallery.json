@@ -1,0 +1,17 @@
+{
+  "_read_me": "Drop real photos in assets/img/gallery/ and change 'image' to the file name (e.g. 'milky-french.jpg'). Order here is the order on the page. shape: tall, wide or square.",
+  "items": [
+    {"image": "g01.svg", "service": "Milky French, Gel-X", "technician": "Tracy", "location": "etobicoke", "shape": "tall"},
+    {"image": "g02.svg", "service": "Chrome Glaze", "technician": "Ahrie", "location": "north-york", "shape": "square"},
+    {"image": "g03.svg", "service": "Deluxe Shellac Pedicure", "technician": "Kim", "location": "etobicoke", "shape": "wide"},
+    {"image": "g04.svg", "service": "Cat Eye, Bio Gel", "technician": "Cara", "location": "north-york", "shape": "tall"},
+    {"image": "g05.svg", "service": "Soft Ombré", "technician": "Lucy", "location": "etobicoke", "shape": "square"},
+    {"image": "g06.svg", "service": "Hand-painted Art", "technician": "Chloe", "location": "north-york", "shape": "tall"},
+    {"image": "g07.svg", "service": "BIAB Overlay", "technician": "Helen", "location": "etobicoke", "shape": "square"},
+    {"image": "g08.svg", "service": "Classic Lash Full Set", "technician": "Kai", "location": "north-york", "shape": "wide"},
+    {"image": "g09.svg", "service": "Micro French", "technician": "Kylie", "location": "etobicoke", "shape": "tall"},
+    {"image": "g10.svg", "service": "Gold Foil Accent", "technician": "Kevin", "location": "north-york", "shape": "square"},
+    {"image": "g11.svg", "service": "Sheer Nude, Shellac", "technician": "Tia", "location": "etobicoke", "shape": "tall"},
+    {"image": "g12.svg", "service": "Collagen Pedicure", "technician": "Tia", "location": "north-york", "shape": "square"}
+  ]
+}

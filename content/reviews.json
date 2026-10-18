@@ -1,0 +1,5 @@
+{
+  "_read_me": "Paste real reviews only, each under its own salon. Example entry: {\"name\": \"Sarah K.\", \"rating\": 5, \"text\": \"...\", \"date\": \"2026-09\"}. While a list is empty, that page shows a link to the salon's Google reviews instead.",
+  "etobicoke": [],
+  "north-york": []
+}
