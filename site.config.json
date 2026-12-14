@@ -1,22 +1,73 @@
 {
   "_read_me": "THE ONE FILE TO EDIT. Change a booking link below, save, and the site rebuilds itself on GitHub within about a minute.",
-
   "booking": {
     "etobicoke": "https://example.com/book/luxify-etobicoke",
     "north-york": "https://example.com/book/luxify-north-york"
   },
-
   "google_reviews": {
     "etobicoke": "https://example.com/reviews/luxify-etobicoke",
     "north-york": "https://example.com/reviews/luxify-north-york"
   },
-
   "gift_cards_url": "https://example.com/gift-cards",
   "email": "hello@luxifynails.ca",
   "careers_email": "careers@luxifynails.ca",
   "instagram": "https://www.instagram.com/luxifynails",
-
   "site_url": "https://luxifynails.ca",
   "hero_video": "",
-  "google_analytics_id": ""
+  "google_analytics_id": "",
+  "franchise": {
+    "_read_me": "Franchise page numbers. Change any line and the page updates. Keep them in line with the disclosure document.",
+    "email": "luxifynails@gmail.com",
+    "fee": "$35,000",
+    "investment": "$100k – $250k",
+    "royalty": "5% of sales",
+    "brand_fund": "1% of sales",
+    "liquid": "$100,000",
+    "net_worth": "$300,000",
+    "investment_note": "Total investment is for a new studio and depends on size, location and build-out. Conversions and multi-unit agreements vary. All figures are estimates until confirmed in the disclosure document.",
+    "stats": [
+      [
+        "3",
+        "salons in the GTA"
+      ],
+      [
+        "15,000+",
+        "paid visits last year"
+      ],
+      [
+        "1,700+",
+        "LuxMembers"
+      ],
+      [
+        "24/7",
+        "AI receptionist"
+      ]
+    ],
+    "faqs": [
+      [
+        "Do I need nail salon experience?",
+        "No. Experience helps, but our training covers service standards, the front desk and running the numbers. You'll need to care about hospitality and your team."
+      ],
+      [
+        "What does the franchise fee include?",
+        "Training, the Luxify brand and design package, opening support, and set-up of LuxifyOS, our booking, loyalty and AI receptionist system."
+      ],
+      [
+        "What are the ongoing fees?",
+        "A 5% royalty and a 1% brand fund, both on sales. Software, payroll tools and the AI receptionist are part of the system you use every day."
+      ],
+      [
+        "Can I convert my existing salon?",
+        "Yes. We review your location, team and finishes, then plan the move to the Luxify name, standards and software."
+      ],
+      [
+        "Where are territories available?",
+        "Across Ontario. Each salon gets a defined territory, set out in the franchise agreement."
+      ],
+      [
+        "How long until I open?",
+        "Typically six to nine months from the first call, depending on finding the right site and the build-out."
+      ]
+    ]
+  }
 }

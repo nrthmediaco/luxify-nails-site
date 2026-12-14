@@ -117,7 +117,7 @@ def head(depth, path, title, desc, schema=None, image="assets/img/hero.svg"):
 
 
 NAV = [("Services", "services/"), ("Locations", "locations/"), ("Gallery", "gallery/"), ("About", "about/")]
-MINOR = [("Gift Cards", "gift-cards/"), ("Group & Corporate", "group-bookings/"), ("Careers", "careers/"),
+MINOR = [("Franchise", "franchise/"), ("Gift Cards", "gift-cards/"), ("Group & Corporate", "group-bookings/"), ("Careers", "careers/"),
          ("Policies", "policies/")]
 
 
@@ -191,8 +191,8 @@ def footer(depth):
 </footer>"""
 
 
-def page(depth, path, title, desc, body, active="", tone="light", dark=False, schema=None):
-    return (head(depth, path, title, desc, schema)
+def page(depth, path, title, desc, body, active="", tone="light", dark=False, schema=None, image=None):
+    return (head(depth, path, title, desc, schema, **({"image": image} if image else {}))
             + f'\n<body class="{"is-dark" if dark else ""}">\n'
             + header(depth, active, tone)
             + f'\n<main id="main">\n{body}\n</main>\n'
@@ -692,6 +692,139 @@ def groups():
                   "Group &amp; Corporate", "Bring everyone.", "Birthdays, bridal parties and team days, seated side by side.", content)
 
 
+def franchise():
+    """Franchise with Luxify (Dec 2026): the opportunity, the LuxifyOS edge, support, investment at a glance, formats,
+    the path to opening, FAQ and an inquiry form. Numbers live in site.config.json ("franchise"); the form opens a
+    pre-filled email. Not an offer to sell: in Ontario a franchise is offered only with a disclosure document."""
+    F = CFG["franchise"]
+    mail = e(F["email"])
+    stats = "".join(f'<div class="fr-stat"><span class="fr-num">{e(n)}</span><span class="fr-lbl">{e(t)}</span></div>' for n, t in F["stats"])
+    edge = [("Luna", "An AI receptionist that answers, books and moves appointments by phone, day and night."),
+            ("LuxMembers", "Tiered loyalty and a client app that bring clients back every few weeks."),
+            ("Front desk", "Booking, checkout, gift cards, deposits, the client-facing bill display and review requests."),
+            ("Owner view", "Live sales by salon and technician, commissions and payroll, built in.")]
+    edge_html = "".join(f'<div class="fr-edge"><span class="eyebrow">{n}</span><p>{t}</p></div>' for n, t in edge)
+    support = [("Site and build-out", "Location scouting, lease review and the Luxify design package."),
+               ("Training", "Owner, front desk and technician training to the Luxify standard, at our salons."),
+               ("Hiring", "Our technician recruiting pipeline, interview guides and commission pay system."),
+               ("Grand opening", "Launch campaign, Google profile and social set-up, opening offers."),
+               ("Supplies", "Brand-standard products and tools at group pricing."),
+               ("Ongoing coaching", "A monthly review of your numbers with our team, and new playbooks as we learn.")]
+    support_html = "".join(f'<div class="card"><h3>{n}</h3><p>{t}</p></div>' for n, t in support)
+    invest = [("Franchise fee", F["fee"]), ("Total investment", F["investment"]), ("Royalty", F["royalty"]),
+              ("Brand fund", F["brand_fund"]), ("Liquid capital", F["liquid"]), ("Net worth", F["net_worth"])]
+    invest_html = "".join(f'<div class="fr-inv"><span class="fr-lbl">{e(k)}</span><span class="fr-val">{e(v)}</span></div>' for k, v in invest)
+    formats = [("New studio", "A new Luxify of 6 to 10 stations in a plaza, mall or main street."),
+               ("Conversion", "Already own a nail salon? Bring it under the Luxify name, systems and software."),
+               ("Multi-unit", "Develop three or more salons across an Ontario region on a set schedule.")]
+    formats_html = "".join(f'<div class="card"><h3>{n}</h3><p>{t}</p></div>' for n, t in formats)
+    steps = ["Send an inquiry", "Discovery call", "Review the disclosure document", "Visit a Luxify salon",
+             "Sign and choose a site", "Train and open"]
+    steps_html = "".join(f'<li><span class="fr-step">{i + 1}</span>{e(t)}</li>' for i, t in enumerate(steps))
+    faqs = F["faqs"]
+    faq_html = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faqs)
+    capital = "".join(f"<option>{e(o)}</option>" for o in ["Under $100k", "$100k to $250k", "$250k to $500k", "$500k+"])
+    timeline = "".join(f"<option>{e(o)}</option>" for o in ["Within 6 months", "6 to 12 months", "12+ months", "Just exploring"])
+    fmt_opts = "".join(f"<option>{e(o)}</option>" for o, _ in formats)
+    content = f"""<section class="section--tight dark" data-tone="dark"><div class="wrap fr-stats">{stats}</div></section>
+
+<section class="section"><div class="wrap split split--wide">
+  <div class="frame frame--tall"><div class="pmedia" data-parallax="0.06"><img class="reveal-img" src="../assets/img/franchise/nails.jpg" alt="A fresh nude gel manicure with a fine gold line" loading="lazy"></div></div>
+  <div class="stack"><span class="eyebrow">Why nails, why now</span><h2 class="h2">A visit every few weeks, by design.</h2><p class="muted">Gel and acrylic sets need refills, so good clients come back on a schedule. Studios fit a small footprint, and the market is still mostly independent salons with few premium brands.</p>
+    <p class="muted">Luxify grew from one salon to three in the GTA, with the brand, systems and team to keep each one consistent.</p></div>
+</div></section>
+
+<section class="section dark" data-tone="dark"><div class="wrap">
+  <div class="split split--wide">
+    <div class="stack"><span class="eyebrow">The Luxify advantage</span>
+      <h2 class="h2" style="max-width:12em">Every Luxify runs on LuxifyOS, our own software.</h2>
+      <p class="muted measure" style="margin-top:20px">Most salons stitch together a booking app, a phone line and a spreadsheet. Ours is one system, built by an owner who runs it every day.</p></div>
+    <div class="frame frame--tall"><div class="pmedia" data-parallax="0.06"><img class="reveal-img" src="../assets/img/franchise/front-desk.jpg" alt="A Luxify front desk with the booking calendar on a tablet" loading="lazy"></div></div>
+  </div>
+  <div class="fr-edges">{edge_html}</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <span class="eyebrow">Support, start to finish</span><h2 class="h2">You won't open alone.</h2>
+  <div class="fr-band" style="margin-top:40px"><div class="frame frame--wide"><div class="pmedia" data-parallax="0.05"><img class="reveal-img" src="../assets/img/franchise/training.jpg" alt="Hands-on technician training at a Luxify salon" loading="lazy"></div></div></div>
+  <div class="cards" style="margin-top:24px">{support_html}</div>
+</div></section>
+
+<section class="section--tight" id="investment" style="background:var(--soft,#f7f4ee)"><div class="wrap">
+  <span class="eyebrow">Investment at a glance</span><h2 class="h2">Clear numbers, up front.</h2>
+  <div class="fr-invs">{invest_html}</div>
+  <p class="small muted" style="margin-top:18px">{e(F["investment_note"])}</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <div class="split split--wide" style="align-items:center">
+    <div class="stack"><span class="eyebrow">Ways to own</span><h2 class="h2">Start new, convert, or grow a region.</h2>
+      <p class="muted">Your Luxify, in your community: the same look, standard and system as ours.</p></div>
+    <div class="frame frame--wide"><div class="pmedia" data-parallax="0.06"><img class="reveal-img" src="../assets/img/franchise/storefront.jpg" alt="A Luxify salon storefront glowing at night" loading="lazy"></div></div>
+  </div>
+  <div class="cards" style="margin-top:40px">{formats_html}</div>
+  <p class="muted" style="margin-top:28px">Territories are available across Ontario.</p>
+</div></section>
+
+<section class="section--tight dark" data-tone="dark"><div class="wrap">
+  <span class="eyebrow">Your path to opening</span><h2 class="h2">Six steps, about six to nine months.</h2>
+  <ol class="fr-steps">{steps_html}</ol>
+</div></section>
+
+<section class="section"><div class="wrap split" style="align-items:start">
+  <div class="stack"><span class="eyebrow">Who we're looking for</span><h2 class="h2">Hospitality first.</h2>
+    <ul class="fr-list"><li>Owner-operators, or investors with a strong salon manager</li><li>Salon owners ready to convert to a premium brand</li><li>People who care about service, cleanliness and their team</li><li>Nail experience helps, but isn't required</li></ul></div>
+  <div class="stack"><span class="eyebrow">Questions</span><div class="faq">{faq_html}</div></div>
+</div></section>
+
+<section class="section dark" data-tone="dark" id="inquire"><div class="wrap split" style="align-items:start">
+  <div class="stack"><span class="eyebrow">Inquire</span><h2 class="h2">Get the franchise details.</h2>
+    <p class="muted">Tell us a little about you. We'll reply with the franchise overview and book a discovery call.</p>
+    <p class="small muted">Prefer email? <a class="link" href="mailto:{mail}?subject=Franchise%20inquiry%20%E2%80%94%20Luxify%20Nails">{mail}</a></p></div>
+  <form class="fr-form" data-franchise-form data-to="{mail}" novalidate>
+    <label>Full name<input name="Name" autocomplete="name" required></label>
+    <label>Email<input name="Email" type="email" autocomplete="email" required></label>
+    <label>Phone<input name="Phone" type="tel" autocomplete="tel" required></label>
+    <label>City or area of interest<input name="Area" placeholder="Ottawa, Hamilton, Barrie…" required></label>
+    <label>Way to own<select name="Format">{fmt_opts}</select></label>
+    <label>Liquid capital<select name="Liquid capital">{capital}</select></label>
+    <label>Timeline<select name="Timeline">{timeline}</select></label>
+    <label>Do you own a salon today?<select name="Owns a salon"><option>No</option><option>Yes</option></select></label>
+    <label class="fr-wide">Anything else<textarea name="Notes" rows="3"></textarea></label>
+    <p class="fr-error small" role="alert" hidden>Please fill in your name, email, phone and area.</p>
+    <button class="btn btn--gold fr-wide" type="submit">Send my inquiry</button>
+    <p class="small muted fr-wide">This opens your email app with your answers filled in, ready to send.</p>
+  </form>
+</div></section>
+
+<section class="section--tight"><div class="wrap"><p class="small muted measure">This page is not an offer to sell a franchise. An offer can only be made by delivering a franchise disclosure document, as required by Ontario's Arthur Wishart Act (Franchise Disclosure), 2000. Figures are estimates and will be confirmed in the disclosure document.</p></div></section>
+<script>
+document.querySelectorAll('[data-franchise-form]').forEach(function (f) {{
+  f.addEventListener('submit', function (ev) {{
+    ev.preventDefault();
+    var err = f.querySelector('.fr-error'), ok = true;
+    f.querySelectorAll('[required]').forEach(function (i) {{ if (!i.value.trim() || (i.type === 'email' && !/^\\S+@\\S+\\.\\S+$/.test(i.value))) ok = false; }});
+    err.hidden = ok; if (!ok) return;
+    var lines = []; new FormData(f).forEach(function (v, k) {{ if (String(v).trim()) lines.push(k + ': ' + v); }});
+    var name = (f.elements['Name'].value || '').trim();
+    location.href = 'mailto:' + f.dataset.to + '?subject=' + encodeURIComponent('Franchise inquiry — ' + name + ' (' + f.elements['Area'].value.trim() + ')') + '&body=' + encodeURIComponent(lines.join('\\n'));
+  }});
+  f.addEventListener('input', function () {{ f.querySelector('.fr-error').hidden = true; }});
+}});
+</script>"""
+    hero = page_hero(1, "Franchise with Luxify", "Own a Luxify.",
+                     "The modern nail salon, built to scale.", "franchise/hero.jpg",
+                     buttons='<a class="btn btn--gold" href="#inquire">Get the franchise details</a>'
+                             '<a class="btn" href="#investment">See the investment</a>',
+                     extra='<p class="hero-line reveal" style="--d:.7s;margin-top:14px;max-width:34em;font-size:17px;opacity:.85">'
+                           'A premium brand, our own software and AI front desk, and a team that has opened three salons.</p>')
+    return page(1, "franchise/", "Franchise with Luxify Nails | Own a premium nail salon in Ontario",
+                "Own a Luxify Nails salon in Ontario: a premium nail brand with its own booking software and AI receptionist. "
+                "New studios, salon conversions and multi-unit territories. Franchise fee, investment and support.",
+                hero + content, active="franchise/", tone="dark", schema=[crumbs("Franchise", "franchise/")],
+                image="assets/img/franchise/hero.jpg")
+
+
 def not_found():
     body = f"""<section class="page-head" style="min-height:70vh"><div class="wrap">
   <span class="eyebrow">404</span><h1 class="display">Not here.</h1>
@@ -710,7 +843,7 @@ def main():
     pages = {
         "": home(), "services": services(), "locations": locations_page(), "gallery": gallery(),
         "about": about(), "policies": policies(), "careers": careers(), "gift-cards": gift_cards(),
-        "group-bookings": groups(),
+        "group-bookings": groups(), "franchise": franchise(),
     }
     for l in LOCS:
         pages[l["slug"]] = location(l)
