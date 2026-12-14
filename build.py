@@ -191,8 +191,8 @@ def footer(depth):
 </footer>"""
 
 
-def page(depth, path, title, desc, body, active="", tone="light", dark=False, schema=None):
-    return (head(depth, path, title, desc, schema)
+def page(depth, path, title, desc, body, active="", tone="light", dark=False, schema=None, image=None):
+    return (head(depth, path, title, desc, schema, **({"image": image} if image else {}))
             + f'\n<body class="{"is-dark" if dark else ""}">\n'
             + header(depth, active, tone)
             + f'\n<main id="main">\n{body}\n</main>\n'
@@ -728,32 +728,40 @@ def franchise():
     fmt_opts = "".join(f"<option>{e(o)}</option>" for o, _ in formats)
     content = f"""<section class="section--tight dark" data-tone="dark"><div class="wrap fr-stats">{stats}</div></section>
 
-<section class="section"><div class="wrap split" style="align-items:start">
-  <div class="stack"><span class="eyebrow">Why nails, why now</span><h2 class="h2">A visit every few weeks, by design.</h2></div>
-  <div class="prose"><p>Gel and acrylic sets need refills, so good clients come back on a schedule. Studios fit a small footprint, and the market is still mostly independent salons with few premium brands.</p>
-    <p>Luxify grew from one salon to three in the GTA, with the brand, systems and team to keep each one consistent.</p></div>
+<section class="section"><div class="wrap split split--wide">
+  <div class="frame frame--tall"><div class="pmedia" data-parallax="0.06"><img class="reveal-img" src="../assets/img/franchise/nails.jpg" alt="A fresh nude gel manicure with a fine gold line" loading="lazy"></div></div>
+  <div class="stack"><span class="eyebrow">Why nails, why now</span><h2 class="h2">A visit every few weeks, by design.</h2><p class="muted">Gel and acrylic sets need refills, so good clients come back on a schedule. Studios fit a small footprint, and the market is still mostly independent salons with few premium brands.</p>
+    <p class="muted">Luxify grew from one salon to three in the GTA, with the brand, systems and team to keep each one consistent.</p></div>
 </div></section>
 
 <section class="section dark" data-tone="dark"><div class="wrap">
-  <span class="eyebrow">The Luxify advantage</span>
-  <h2 class="h2" style="max-width:12em">Every Luxify runs on LuxifyOS, our own software.</h2>
-  <p class="muted measure" style="margin-top:20px">Most salons stitch together a booking app, a phone line and a spreadsheet. Ours is one system, built by an owner who runs it every day.</p>
+  <div class="split split--wide">
+    <div class="stack"><span class="eyebrow">The Luxify advantage</span>
+      <h2 class="h2" style="max-width:12em">Every Luxify runs on LuxifyOS, our own software.</h2>
+      <p class="muted measure" style="margin-top:20px">Most salons stitch together a booking app, a phone line and a spreadsheet. Ours is one system, built by an owner who runs it every day.</p></div>
+    <div class="frame frame--tall"><div class="pmedia" data-parallax="0.06"><img class="reveal-img" src="../assets/img/franchise/front-desk.jpg" alt="A Luxify front desk with the booking calendar on a tablet" loading="lazy"></div></div>
+  </div>
   <div class="fr-edges">{edge_html}</div>
 </div></section>
 
 <section class="section"><div class="wrap">
   <span class="eyebrow">Support, start to finish</span><h2 class="h2">You won't open alone.</h2>
-  <div class="cards" style="margin-top:40px">{support_html}</div>
+  <div class="fr-band" style="margin-top:40px"><div class="frame frame--wide"><div class="pmedia" data-parallax="0.05"><img class="reveal-img" src="../assets/img/franchise/training.jpg" alt="Hands-on technician training at a Luxify salon" loading="lazy"></div></div></div>
+  <div class="cards" style="margin-top:24px">{support_html}</div>
 </div></section>
 
-<section class="section--tight" style="background:var(--soft,#f7f4ee)"><div class="wrap">
+<section class="section--tight" id="investment" style="background:var(--soft,#f7f4ee)"><div class="wrap">
   <span class="eyebrow">Investment at a glance</span><h2 class="h2">Clear numbers, up front.</h2>
   <div class="fr-invs">{invest_html}</div>
   <p class="small muted" style="margin-top:18px">{e(F["investment_note"])}</p>
 </div></section>
 
 <section class="section"><div class="wrap">
-  <span class="eyebrow">Ways to own</span><h2 class="h2">Start new, convert, or grow a region.</h2>
+  <div class="split split--wide" style="align-items:center">
+    <div class="stack"><span class="eyebrow">Ways to own</span><h2 class="h2">Start new, convert, or grow a region.</h2>
+      <p class="muted">Your Luxify, in your community: the same look, standard and system as ours.</p></div>
+    <div class="frame frame--wide"><div class="pmedia" data-parallax="0.06"><img class="reveal-img" src="../assets/img/franchise/storefront.jpg" alt="A Luxify salon storefront glowing at night" loading="lazy"></div></div>
+  </div>
   <div class="cards" style="margin-top:40px">{formats_html}</div>
   <p class="muted" style="margin-top:28px">Territories are available across Ontario.</p>
 </div></section>
@@ -804,12 +812,17 @@ document.querySelectorAll('[data-franchise-form]').forEach(function (f) {{
   f.addEventListener('input', function () {{ f.querySelector('.fr-error').hidden = true; }});
 }});
 </script>"""
-    return simple("franchise/", "Franchise", "Franchise with Luxify Nails | Own a premium nail salon in Ontario",
-                  "Own a Luxify Nails salon in Ontario: a premium nail brand with its own booking software and AI receptionist. "
-                  "New studios, salon conversions and multi-unit territories. Franchise fee, investment and support.",
-                  "Franchise with Luxify", "Own a Luxify.",
-                  "The modern nail salon, built to scale: a premium brand, our own software and AI front desk, and a team that has opened three salons.",
-                  content, active="franchise/")
+    hero = page_hero(1, "Franchise with Luxify", "Own a Luxify.",
+                     "The modern nail salon, built to scale.", "franchise/hero.jpg",
+                     buttons='<a class="btn btn--gold" href="#inquire">Get the franchise details</a>'
+                             '<a class="btn" href="#investment">See the investment</a>',
+                     extra='<p class="hero-line reveal" style="--d:.7s;margin-top:14px;max-width:34em;font-size:17px;opacity:.85">'
+                           'A premium brand, our own software and AI front desk, and a team that has opened three salons.</p>')
+    return page(1, "franchise/", "Franchise with Luxify Nails | Own a premium nail salon in Ontario",
+                "Own a Luxify Nails salon in Ontario: a premium nail brand with its own booking software and AI receptionist. "
+                "New studios, salon conversions and multi-unit territories. Franchise fee, investment and support.",
+                hero + content, active="franchise/", tone="dark", schema=[crumbs("Franchise", "franchise/")],
+                image="assets/img/franchise/hero.jpg")
 
 
 def not_found():

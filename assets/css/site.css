@@ -402,3 +402,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .fr-steps { grid-template-columns: repeat(2, 1fr); }
   .fr-form { grid-template-columns: 1fr; }
 }
+.fr-band .frame--wide { aspect-ratio: 21 / 9; }
+@media (max-width: 820px) { .fr-band .frame--wide { aspect-ratio: 3 / 2; } }
